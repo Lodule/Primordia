@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="860" height="330" rx="14" fill="#0b0f16"/>
+  <text x="430" y="32" fill="#d8dee9" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="3">PRIMORDIA · SYSTEM LAYERS</text>
+
+  <!-- presentation -->
+  <rect x="30" y="54" width="560" height="62" rx="10" fill="#121823" stroke="#8a7dff"/>
+  <text x="46" y="76" fill="#8a7dff" font-size="12" font-weight="700">OBSERVATORY (browser)</text>
+  <text x="46" y="99" fill="#d8dee9" font-size="12">world renderer · live brain view · Muller plot · tree of life · chronicle · interventions</text>
+
+  <rect x="610" y="54" width="220" height="62" rx="10" fill="#121823" stroke="#ffb547"/>
+  <text x="626" y="76" fill="#ffb547" font-size="12" font-weight="700">EXPERIMENT RUNNER (Node)</text>
+  <text x="626" y="99" fill="#d8dee9" font-size="12">worker threads · CSV · Welch t</text>
+
+  <!-- sim -->
+  <rect x="30" y="134" width="800" height="70" rx="10" fill="#121823" stroke="#5ef0c4"/>
+  <text x="46" y="156" fill="#5ef0c4" font-size="12" font-weight="700">ECOLOGY ENGINE  src/sim</text>
+  <text x="46" y="180" fill="#d8dee9" font-size="12">sense → think → act loop · energy economy · predation · reproduction · climate · speciation &amp; phylogeny · stats · save/resume</text>
+
+  <!-- neat -->
+  <rect x="30" y="222" width="390" height="70" rx="10" fill="#121823" stroke="#49d6ff"/>
+  <text x="46" y="244" fill="#49d6ff" font-size="12" font-weight="700">NEUROEVOLUTION  src/neat</text>
+  <text x="46" y="268" fill="#d8dee9" font-size="12">NEAT genome · innovation tracker · network compiler</text>
+
+  <rect x="440" y="222" width="390" height="70" rx="10" fill="#121823" stroke="#ff4fa3"/>
+  <text x="456" y="244" fill="#ff4fa3" font-size="12" font-weight="700">CORE  src/core</text>
+  <text x="456" y="268" fill="#d8dee9" font-size="12">seeded PRNG · toroidal spatial hash · config</text>
+
+  <g stroke="#3a475c" stroke-width="2" marker-end="url(#a)">
+    <line x1="310" y1="116" x2="310" y2="132"/>
+    <line x1="720" y1="116" x2="720" y2="132"/>
+    <line x1="225" y1="204" x2="225" y2="220"/>
+    <line x1="635" y1="204" x2="635" y2="220"/>
+  </g>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3a475c"/></marker></defs>
+  <text x="430" y="318" fill="#7b8698" font-size="11" text-anchor="middle">The simulation core never touches the DOM — the same code powers the live lab and headless experiments.</text>
+</svg>

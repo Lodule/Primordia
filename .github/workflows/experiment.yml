@@ -1,0 +1,41 @@
+name: Ablation experiment
+
+# Run the full thesis experiment on GitHub's machines: Actions → "Ablation experiment" → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      conditions:
+        description: 'Comma-separated conditions (baseline,no-memory,no-communication,asexual,static-climate,no-predation)'
+        default: 'baseline,no-memory,no-communication,asexual,static-climate,no-predation'
+      seeds:
+        description: 'Seeds per condition'
+        default: '5'
+      ticks:
+        description: 'Ticks per run'
+        default: '30000'
+
+permissions:
+  contents: read
+
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run experiment
+        run: >
+          node tools/experiment.mjs
+          --conditions "${{ inputs.conditions }}"
+          --seeds "${{ inputs.seeds }}"
+          --ticks "${{ inputs.ticks }}"
+          --out results-run
+      - name: Publish summary
+        run: cat results-run/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experiment-${{ inputs.seeds }}seeds-${{ inputs.ticks }}ticks
+          path: results-run/

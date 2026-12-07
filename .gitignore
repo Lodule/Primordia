@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json
+# experiment output from local/CI runs (the committed pilot results live in results/)
+results-*/

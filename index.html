@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRIMORDIA — Open-Ended Evolution Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◉</span>
+      <div>
+        <h1>PRIMORDIA</h1>
+        <p>open-ended neuroevolution laboratory</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-play" class="btn primary" title="Space">❚❚ Pause</button>
+      <div class="seg" id="speed">
+        <button data-speed="1">1×</button>
+        <button data-speed="4" class="on">4×</button>
+        <button data-speed="16">16×</button>
+        <button data-speed="64">64×</button>
+        <button data-speed="999">MAX</button>
+      </div>
+      <label class="seed">seed <input id="seed" type="number" value="42" /></label>
+      <button id="btn-new" class="btn">New world</button>
+      <button id="btn-save" class="btn">Save</button>
+      <label class="btn file">Load<input id="file-load" type="file" accept=".json" hidden /></label>
+    </div>
+
+    <div class="controls god">
+      <span class="label">interventions</span>
+      <button id="btn-meteor" class="btn danger" title="Arm, then click the world">☄ Meteor</button>
+      <button id="btn-iceage" class="btn">❄ Ice age</button>
+      <button id="btn-bloom" class="btn">✿ Bloom</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <canvas id="world"></canvas>
+      <div class="hud">
+        <div><span>tick</span><b id="hud-tick">0</b></div>
+        <div><span>organisms</span><b id="hud-pop">0</b></div>
+        <div><span>species</span><b id="hud-species">0</b></div>
+        <div><span>max gen</span><b id="hud-gen">0</b></div>
+        <div><span>season</span><b id="hud-season">—</b></div>
+        <div><span>sim speed</span><b id="hud-tps">0</b></div>
+      </div>
+      <div class="overlays">
+        <label><input type="checkbox" id="ov-field" checked /> fertility</label>
+        <label><input type="checkbox" id="ov-signal" checked /> signals</label>
+        <label><input type="checkbox" id="ov-vision" checked /> vision</label>
+        <label><input type="checkbox" id="ov-follow" /> follow</label>
+      </div>
+      <div class="armed" id="armed">☄ Meteor armed — click anywhere to strike (Esc to cancel)</div>
+      <div class="muller-wrap">
+        <div class="muller-title">Muller plot · relative abundance of species through time</div>
+        <canvas id="muller"></canvas>
+      </div>
+    </section>
+
+    <aside class="side">
+      <nav class="tabs">
+        <button data-tab="organism" class="on">Organism</button>
+        <button data-tab="ecology">Ecology</button>
+        <button data-tab="phylo">Tree of life</button>
+        <button data-tab="chronicle">Chronicle</button>
+      </nav>
+
+      <div class="tab on" id="tab-organism">
+        <div id="org-empty" class="empty">
+          <p>Click an organism in the world to dissect its brain.</p>
+          <button id="btn-pick" class="btn">Pick the most successful one</button>
+        </div>
+        <div id="org" hidden>
+          <div class="org-head">
+            <span class="swatch" id="org-swatch"></span>
+            <div>
+              <h2 id="org-name">—</h2>
+              <p id="org-sub">—</p>
+            </div>
+          </div>
+          <div class="bars">
+            <div class="bar"><span>energy</span><i><em id="bar-energy"></em></i></div>
+            <div class="bar"><span>health</span><i><em id="bar-health"></em></i></div>
+            <div class="bar"><span>age</span><i><em id="bar-age"></em></i></div>
+          </div>
+          <div class="kv" id="org-traits"></div>
+          <h3>Neural phenotype <small id="brain-meta"></small></h3>
+          <canvas id="brain"></canvas>
+          <p class="legend"><b class="pos">━</b> excitatory <b class="neg">━</b> inhibitory · node colour = live activation</p>
+        </div>
+      </div>
+
+      <div class="tab" id="tab-ecology">
+        <div class="charts" id="charts"></div>
+        <button id="btn-csv" class="btn wide">Export time series (CSV)</button>
+      </div>
+
+      <div class="tab" id="tab-phylo">
+        <p class="hint">Each line is a species, from its origin to its extinction (or now). Branches show ancestry; thickness ∝ peak population. Hover for details.</p>
+        <div class="phylo-scroll"><canvas id="phylo"></canvas></div>
+        <div class="tooltip" id="phylo-tip" hidden></div>
+        <h3>Dominant living species</h3>
+        <ol id="top-species" class="top-species"></ol>
+      </div>
+
+      <div class="tab" id="tab-chronicle">
+        <ul id="chronicle" class="chronicle"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

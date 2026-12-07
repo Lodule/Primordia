@@ -1,0 +1,13 @@
+{
+  "name": "primordia",
+  "version": "1.0.0",
+  "description": "PRIMORDIA — an open-ended artificial-life laboratory: NEAT neuroevolution, emergent speciation, predator–prey ecology, and emergent communication, with a live phylogenetic observatory.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/neat.test.mjs tests/world.test.mjs",
+    "experiment": "node tools/experiment.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
